@@ -53,6 +53,7 @@ for commit_hash in "${commits[@]}"; do
       git checkout -q "$orig_ref"
       exit 1
     fi
+    git restore -q .
   fi
   echo
 done
