@@ -10,6 +10,9 @@ trim_trailing_whitespace = true
 [git-check-assertions]
 indent_size = 2
 
+[*.bats]
+indent_size = 2
+
 [*.nix]
 indent_size = 2
 
