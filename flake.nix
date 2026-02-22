@@ -17,7 +17,7 @@
         packages.default = pkgs.writeShellApplication {
           name = "git-check-assertions";
           runtimeInputs = [ pkgs.git ];
-          text = builtins.readFile ./git-check-assertions.sh;
+          text = builtins.readFile ./git-check-assertions;
         };
         devShells.default = pkgs.mkShell {
           packages = with pkgs; [ bats ];
