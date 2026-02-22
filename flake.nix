@@ -14,11 +14,7 @@
         pkgs = nixpkgs.legacyPackages.${system};
       in
       {
-        packages.default = pkgs.writeShellApplication {
-          name = "git-check-assertions";
-          runtimeInputs = [ pkgs.git ];
-          text = builtins.readFile ./git-check-assertions;
-        };
+        packages.default = pkgs.callPackage ./default.nix { };
         devShells.default = pkgs.mkShell {
           packages = with pkgs; [ bats ];
         };
