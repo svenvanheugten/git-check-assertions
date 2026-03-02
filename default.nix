@@ -8,6 +8,7 @@
   shellcheck-minimal,
   gitMinimal,
   resholve,
+  shfmt,
 }:
 
 let
@@ -20,6 +21,7 @@ resholve.mkDerivation {
   src = fs.toSource {
     root = ./.;
     fileset = fs.unions [
+      ./.editorconfig
       ./bin
       ./test
     ];
@@ -33,11 +35,13 @@ resholve.mkDerivation {
     shellcheck-minimal
     bats
     gitMinimal
+    shfmt
   ];
 
   checkPhase = ''
     runHook preCheck
     shellcheck bin/git-check-assertions test/git-check-assertions.bats
+    shfmt -d bin/git-check-assertions test/git-check-assertions.bats
     ./test/git-check-assertions.bats
     runHook postCheck
   '';

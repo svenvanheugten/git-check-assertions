@@ -16,7 +16,10 @@
       {
         packages.default = pkgs.callPackage ./default.nix { };
         devShells.default = pkgs.mkShell {
-          packages = with pkgs; [ bats ];
+          packages = with pkgs; [
+            bats
+            shfmt
+          ];
         };
       }
     );
