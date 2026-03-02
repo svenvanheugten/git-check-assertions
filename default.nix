@@ -21,7 +21,7 @@ resholve.mkDerivation {
     root = ./.;
     fileset = fs.unions [
       ./bin/git-check-assertions
-      ./test.bats
+      ./test/git-check-assertions.bats
     ];
   };
 
@@ -37,13 +37,13 @@ resholve.mkDerivation {
 
   checkPhase = ''
     runHook preCheck
-    shellcheck bin/git-check-assertions test.bats
+    shellcheck bin/git-check-assertions test/git-check-assertions.bats
     git init
     git config user.email test
     git config user.name test
     git checkout -b main
     git commit --allow-empty -m "initial"
-    ./test.bats
+    ./test/git-check-assertions.bats
     runHook postCheck
   '';
 
