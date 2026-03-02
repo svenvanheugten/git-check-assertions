@@ -38,11 +38,6 @@ resholve.mkDerivation {
   checkPhase = ''
     runHook preCheck
     shellcheck bin/git-check-assertions test/git-check-assertions.bats
-    git init
-    git config user.email test
-    git config user.name test
-    git checkout -b main
-    git commit --allow-empty -m "initial"
     ./test/git-check-assertions.bats
     runHook postCheck
   '';
