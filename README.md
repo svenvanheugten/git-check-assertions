@@ -16,7 +16,7 @@ You include a small bash script inside your commit messages, and `git-check-asse
 ## Building
 
 ```bash
-nix build .?submodules=1
+nix build .
 ```
 
 ## Examples of commit messages

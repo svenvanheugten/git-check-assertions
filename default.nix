@@ -33,7 +33,11 @@ resholve.mkDerivation {
 
   nativeCheckInputs = [
     shellcheck-minimal
-    bats
+    (bats.withLibraries (p: [
+      p.bats-assert
+      p.bats-support
+      p.bats-file
+    ]))
     gitMinimal
     shfmt
   ];

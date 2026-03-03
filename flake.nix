@@ -16,9 +16,13 @@
       {
         packages.default = pkgs.callPackage ./default.nix { };
         devShells.default = pkgs.mkShell {
-          packages = with pkgs; [
-            bats
-            shfmt
+          packages = [
+            (pkgs.bats.withLibraries (p: [
+              p.bats-assert
+              p.bats-support
+              p.bats-file
+            ]))
+            pkgs.shfmt
           ];
         };
       }
