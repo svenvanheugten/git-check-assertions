@@ -35,7 +35,7 @@ export -f assert_fails
 # helper functions inspired by bats/bats-assert
 run() {
   set +e
-  ("$@")
+  output="$("$@" 2>&1)"
   status=$?
   set -e
   return 0
@@ -52,7 +52,14 @@ assert_failure() {
     exit 1
   fi
 }
-export -f run assert_success assert_failure
+assert_output() {
+  if [ "$output" != "$1" ]; then
+    echo "Expected output to equal: $1"
+    echo "Actual output: $output"
+    exit 1
+  fi
+}
+export -f run assert_success assert_failure assert_output
 
 # main flow
 orig_ref="$(git symbolic-ref --quiet --short HEAD || git rev-parse HEAD)"
