@@ -179,3 +179,23 @@ commit_with_assertion() {
 
   assert_success
 }
+
+@test "assert_output --partial should succeed if output contains the given string" {
+  git checkout -b feature
+  commit_with_assertion $'run echo hello\nassert_output --partial ell'
+
+  run git-check-assertions
+
+  assert_success
+}
+
+@test "assert_output --partial should fail if output does not contain the given string" {
+  git checkout -b feature
+  commit_with_assertion $'run echo hello\nassert_output --partial xyz'
+
+  run git-check-assertions
+
+  assert_failure
+  assert_output --partial "Expected output to contain: xyz"
+  assert_output --partial "Actual output: hello"
+}

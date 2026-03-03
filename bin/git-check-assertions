@@ -53,6 +53,15 @@ assert_failure() {
   fi
 }
 assert_output() {
+  if [ "${1:-}" = "--partial" ]; then
+    local expected="$2"
+    if [[ "$output" != *"$expected"* ]]; then
+      echo "Expected output to contain: $expected"
+      echo "Actual output: $output"
+      exit 1
+    fi
+    return 0
+  fi
   if [ "$output" != "$1" ]; then
     echo "Expected output to equal: $1"
     echo "Actual output: $output"
