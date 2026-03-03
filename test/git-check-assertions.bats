@@ -112,3 +112,90 @@ commit_with_assertion() {
 
   assert_success
 }
+
+@test "assert_success should succeed if the executed command succeeded" {
+  git checkout -b feature
+  commit_with_assertion $'run exit 0\nassert_success'
+
+  run git-check-assertions
+
+  assert_success
+}
+
+@test "assert_success should fail if the executed command failed" {
+  git checkout -b feature
+  commit_with_assertion $'run exit 1\nassert_success'
+
+  run git-check-assertions
+
+  assert_failure
+  assert_output --partial "Expected command to succeed, but it failed."
+}
+
+@test "assert_failure should succeed if the executed command failed" {
+  git checkout -b feature
+  commit_with_assertion $'run exit 1\nassert_failure'
+
+  run git-check-assertions
+
+  assert_success
+}
+
+@test "assert_failure should fail if the executed command succeeded" {
+  git checkout -b feature
+  commit_with_assertion $'run exit 0\nassert_failure'
+
+  run git-check-assertions
+
+  assert_failure
+  assert_output --partial "Expected command to fail, but it succeeded."
+}
+
+@test "assert_output should succeed if the output matches the given string" {
+  git checkout -b feature
+  commit_with_assertion $'run echo hello\nassert_output hello'
+
+  run git-check-assertions
+
+  assert_success
+}
+
+@test "assert_output should fail if the output does not match the given string" {
+  git checkout -b feature
+  commit_with_assertion $'run echo hello\nassert_output goodbye'
+
+  run git-check-assertions
+
+  assert_failure
+  assert_output --partial "Expected output to equal: goodbye"
+  assert_output --partial "Actual output: hello"
+}
+
+@test "assert_output should also check stderr output" {
+  git checkout -b feature
+  commit_with_assertion $'run sh -c "echo err 1>&2"\nassert_output err'
+
+  run git-check-assertions
+
+  assert_success
+}
+
+@test "assert_output --partial should succeed if output contains the given string" {
+  git checkout -b feature
+  commit_with_assertion $'run echo hello\nassert_output --partial ell'
+
+  run git-check-assertions
+
+  assert_success
+}
+
+@test "assert_output --partial should fail if output does not contain the given string" {
+  git checkout -b feature
+  commit_with_assertion $'run echo hello\nassert_output --partial xyz'
+
+  run git-check-assertions
+
+  assert_failure
+  assert_output --partial "Expected output to contain: xyz"
+  assert_output --partial "Actual output: hello"
+}
