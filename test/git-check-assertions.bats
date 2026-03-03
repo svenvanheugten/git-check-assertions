@@ -112,3 +112,22 @@ commit_with_assertion() {
 
   assert_success
 }
+
+@test "assert_success should succeed if the executed command succeeded" {
+  git checkout -b feature
+  commit_with_assertion $'run exit 0\nassert_success'
+
+  run git-check-assertions
+
+  assert_success
+}
+
+@test "assert_success should fail if the executed command failed" {
+  git checkout -b feature
+  commit_with_assertion $'run exit 1\nassert_success'
+
+  run git-check-assertions
+
+  assert_failure
+  assert_output --partial "Expected command to succeed, but it failed."
+}
