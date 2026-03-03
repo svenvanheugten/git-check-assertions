@@ -8,6 +8,7 @@
   shellcheck-minimal,
   gitMinimal,
   resholve,
+  shfmt,
 }:
 
 let
@@ -20,8 +21,9 @@ resholve.mkDerivation {
   src = fs.toSource {
     root = ./.;
     fileset = fs.unions [
-      ./git-check-assertions
-      ./test.bats
+      ./.editorconfig
+      ./bin
+      ./test
     ];
   };
 
@@ -31,19 +33,20 @@ resholve.mkDerivation {
 
   nativeCheckInputs = [
     shellcheck-minimal
-    bats
+    (bats.withLibraries (p: [
+      p.bats-assert
+      p.bats-support
+      p.bats-file
+    ]))
     gitMinimal
+    shfmt
   ];
 
   checkPhase = ''
     runHook preCheck
-    shellcheck git-check-assertions test.bats
-    git init
-    git config user.email test
-    git config user.name test
-    git checkout -b main
-    git commit --allow-empty -m "initial"
-    ./test.bats
+    shellcheck bin/git-check-assertions test/git-check-assertions.bats
+    shfmt -d bin/git-check-assertions test/git-check-assertions.bats
+    ./test/git-check-assertions.bats
     runHook postCheck
   '';
 
@@ -52,7 +55,7 @@ resholve.mkDerivation {
   installPhase = ''
     runHook preInstall
     mkdir -p $out/bin
-    cp $src/git-check-assertions $out/bin/git-check-assertions
+    cp $src/bin/git-check-assertions $out/bin/git-check-assertions
     runHook postInstall
   '';
 
