@@ -125,3 +125,14 @@ run dotnet test --no-build
 assert_failure
 ```
 ~~~
+
+Assert that a specific change in a commit is necessary for the tests to succeed:
+
+~~~
+```git-check-assertions
+git checkout HEAD~ Main.fs
+run dotnet test
+assert_failure
+assert_output --partial "Invalid URL"
+```
+~~~
