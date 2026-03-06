@@ -46,6 +46,34 @@ commit_with_assertion() {
   assert_file_not_exists ../test
 }
 
+@test "should refuse to run when the index has changes" {
+  echo "staged" >>readme
+  git add readme
+
+  run git-check-assertions
+
+  assert_failure
+  assert_output --partial "Uncommitted changes. Refusing to run."
+}
+
+@test "should refuse to run when the working tree has changes" {
+  echo "unstaged" >>readme
+
+  run git-check-assertions
+
+  assert_failure
+  assert_output --partial "Uncommitted changes. Refusing to run."
+}
+
+@test "should refuse to run when there are untracked files" {
+  echo "new" >untracked
+
+  run git-check-assertions
+
+  assert_failure
+  assert_output --partial "Uncommitted changes. Refusing to run."
+}
+
 @test "should not run any assertion blocks from main when on a feature branch" {
   commit_with_assertion "touch ../test"
   git checkout -b feature

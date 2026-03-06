@@ -63,6 +63,10 @@ assert_output() {
 export -f run assert_success assert_failure assert_output
 
 # main flow
+if [ ! -z "$(git status --porcelain)" ]; then
+  echo "Uncommitted changes. Refusing to run." >&2
+  exit 1
+fi
 orig_ref="$(git symbolic-ref --quiet --short HEAD || git rev-parse HEAD)"
 if git show-ref --verify --quiet refs/heads/main; then
   base_branch=main
