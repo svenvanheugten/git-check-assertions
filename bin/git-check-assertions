@@ -30,6 +30,7 @@ run() {
   output="$("$@" 2>&1)"
   status=$?
   set -e
+  printf '%s\n' "$output"
   return 0
 }
 assert_success() {

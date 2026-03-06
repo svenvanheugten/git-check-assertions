@@ -305,3 +305,13 @@ commit_with_assertion() {
   assert_output --partial "Expected output to contain: xyz"
   assert_output --partial "Actual output: hello"
 }
+
+@test "run should print command output" {
+  git checkout -b feature
+  commit_with_assertion $'run sh -c "echo -n hello; echo -n world"\nassert_success'
+
+  run git-check-assertions
+
+  assert_success
+  assert_output --partial "helloworld"
+}
