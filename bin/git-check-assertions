@@ -111,5 +111,6 @@ for commit_hash in "${commits[@]}"; do
 done
 
 echo
+echo "Success!"
 echo "Returning to $orig_ref"
 git checkout -q "$orig_ref"

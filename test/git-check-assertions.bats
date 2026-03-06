@@ -46,6 +46,13 @@ commit_with_assertion() {
   assert_file_not_exists ../test
 }
 
+@test "should print success after completing" {
+  run git-check-assertions
+
+  assert_success
+  assert_output --partial "Success!"
+}
+
 @test "should refuse to run when the index has changes" {
   echo "staged" >>readme
   git add readme
