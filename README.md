@@ -73,6 +73,12 @@ You can technically assert that a command fails by writing `! ... || exit 1`, or
 
 I'm considering taking `bats-assert` as a dependency, but for now, this very minimal set of functions with a similar interface should get you on your way.
 
+## Cache of successful commits
+
+After a commit's assertions run successfully, `git-check-assertions` appends the commit hash to `.git-check-assertions-cache` in the repo root. On the next run, any commit listed there is skipped.
+
+Be sure to add `.git-check-assertions-cache` to your `.gitignore`.
+
 ## Examples of commit messages
 
 Assert that a commit builds:
