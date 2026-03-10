@@ -55,7 +55,7 @@ resholve.mkDerivation {
   installPhase = ''
     runHook preInstall
     mkdir -p $out/bin
-    cp $src/bin/git-check-assertions $out/bin/git-check-assertions
+    cp bin/git-check-assertions $out/bin/git-check-assertions
     runHook postInstall
   '';
 
