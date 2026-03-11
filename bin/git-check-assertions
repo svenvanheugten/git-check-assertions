@@ -27,9 +27,12 @@ set -euo pipefail
 # helper functions inspired by bats/bats-assert
 run() {
   set +e
-  output="$("$@" 2>&1)"
-  status=$?
+  tmp_output="$(mktemp)"
+  "$@" 2>&1 | tee "$tmp_output"
+  status=${PIPESTATUS[0]}
   set -e
+  output="$(cat "$tmp_output")"
+  rm -f "$tmp_output"
   printf '%s\n' "$output"
   return 0
 }
@@ -106,13 +109,15 @@ for commit_hash in "${commits[@]}"; do
   echo "Checking out $commit_hash"
   git -c advice.detachedHead=false checkout -q "$commit_hash"
   commit_msg="$(git log -1 --format=%B "$commit_hash")"
-  # shellcheck disable=SC2016
-  block="$(printf '%s\n' "$commit_msg" |
-    sed -n '/^```git-check-assertions[[:space:]]*$/,/^```[[:space:]]*$/p' |
-    sed '1d;$d')"
-  if [ -n "$block" ]; then
-    echo "git-check-assertions block in $commit_hash:"
-    printf '%s\n' "$block" | sed 's/^/> /'
+  mapfile -d '' -t blocks < <(
+    printf '%s\n' "$commit_msg" |
+      perl -0777 -ne 'while (/^```git-check-assertions\s*\n(.*?)^```\s*$/msg){ print $1, "\0" }'
+  )
+  block_num=0
+  for block in "${blocks[@]}"; do
+    block_num=$((block_num + 1))
+    echo "git-check-assertions block $block_num:"
+    printf '%s' "$block" | sed 's/^/> /'
     if ! bash -euo pipefail -c "$block"; then
       echo "git-check-assertions block failed in $commit_hash" >&2
       restore
@@ -121,7 +126,8 @@ for commit_hash in "${commits[@]}"; do
       exit 1
     fi
     restore
-  fi
+    git -c advice.detachedHead=false checkout -q "$commit_hash"
+  done
   printf '%s\n' "$commit_hash" >>.git-check-assertions-cache
   echo
 done
