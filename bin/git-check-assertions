@@ -110,8 +110,10 @@ for commit_hash in "${commits[@]}"; do
     printf '%s\n' "$commit_msg" |
       perl -0777 -ne 'while (/^```git-check-assertions\s*\n(.*?)^```\s*$/msg){ print $1, "\0" }'
   )
+  block_num=0
   for block in "${blocks[@]}"; do
-    echo "git-check-assertions block in $commit_hash:"
+    block_num=$((block_num + 1))
+    echo "git-check-assertions block $block_num:"
     printf '%s' "$block" | sed 's/^/> /'
     if ! bash -euo pipefail -c "$block"; then
       echo "git-check-assertions block failed in $commit_hash" >&2

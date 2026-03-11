@@ -141,6 +141,8 @@ commit_with_assertion() {
   run git-check-assertions
 
   assert_success
+  assert_output --partial "git-check-assertions block 1:"
+  assert_output --partial "git-check-assertions block 2:"
   assert_file_exists ../test1
   assert_file_exists ../test2
 }
