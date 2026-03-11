@@ -24,6 +24,7 @@
             ]))
             pkgs.perl
             pkgs.shfmt
+            pkgs.coreutils
           ];
         };
       }

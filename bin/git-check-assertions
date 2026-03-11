@@ -27,9 +27,12 @@ set -euo pipefail
 # helper functions inspired by bats/bats-assert
 run() {
   set +e
-  output="$("$@" 2>&1)"
-  status=$?
+  tmp_output="$(mktemp)"
+  "$@" 2>&1 | tee "$tmp_output"
+  status=${PIPESTATUS[0]}
   set -e
+  output="$(cat "$tmp_output")"
+  rm -f "$tmp_output"
   printf '%s\n' "$output"
   return 0
 }

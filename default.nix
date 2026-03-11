@@ -10,6 +10,7 @@
   resholve,
   shfmt,
   perl,
+  coreutils,
 }:
 
 let
@@ -42,6 +43,7 @@ resholve.mkDerivation {
     gitMinimal
     shfmt
     perl
+    coreutils
   ];
 
   checkPhase = ''
@@ -69,6 +71,7 @@ resholve.mkDerivation {
       gnused
       bash
       perl
+      coreutils
     ];
     execer = [
       # Not true at all, but ¯\_(ツ)_/¯
