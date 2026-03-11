@@ -121,6 +121,7 @@ for commit_hash in "${commits[@]}"; do
       exit 1
     fi
     restore
+    git -c advice.detachedHead=false checkout -q "$commit_hash"
   done
   printf '%s\n' "$commit_hash" >>.git-check-assertions-cache
   echo

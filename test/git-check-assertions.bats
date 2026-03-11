@@ -145,6 +145,31 @@ commit_with_assertion() {
   assert_file_exists ../test2
 }
 
+@test "should restore the commit between assertion blocks in one commit message" {
+  git checkout -b feature
+  echo old >readme
+  git add readme
+  git commit -m "old"
+
+  echo new >readme
+  git add readme
+  git commit -F - <<-EOF
+		update
+
+		\`\`\`git-check-assertions
+		git checkout HEAD~
+		\`\`\`
+
+		\`\`\`git-check-assertions
+		grep new readme
+		\`\`\`
+	EOF
+
+  run git-check-assertions
+
+  assert_success
+}
+
 @test "should stop at the first failing assertion block and return to the original branch" {
   git checkout -b feature
   commit_with_assertion "touch ../test1 && exit 3"
