@@ -22,6 +22,7 @@
               p.bats-support
               p.bats-file
             ]))
+            pkgs.perl
             pkgs.shfmt
           ];
         };
