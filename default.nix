@@ -11,6 +11,7 @@
   shfmt,
   perl,
   coreutils,
+  python3,
 }:
 
 let
@@ -44,6 +45,7 @@ resholve.mkDerivation {
     shfmt
     perl
     coreutils
+    python3
   ];
 
   checkPhase = ''
@@ -72,6 +74,7 @@ resholve.mkDerivation {
       bash
       perl
       coreutils
+      python3
     ];
     execer = [
       # Not true at all, but ¯\_(ツ)_/¯

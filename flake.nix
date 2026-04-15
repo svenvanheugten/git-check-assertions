@@ -25,6 +25,7 @@
             pkgs.perl
             pkgs.shfmt
             pkgs.coreutils
+            pkgs.python3
           ];
         };
       }
