@@ -91,10 +91,10 @@ for commit_hash in "${commits[@]}"; do
 			    if not line.strip():
 			        continue
 
-			    match = re.match(r"^\\[(success|failure)\\]\\s+(.+)$", line)
+			    match = re.match(r"^(\\[success\\]|\\[failure\\]|✓|✗)\\s+(.+)$", line)
 			    if match:
 			        current_step = {
-			            "expects_success": match.group(1) == "success",
+			            "expects_success": match.group(1) in ("[success]", "✓"),
 			            "command": match.group(2),
 			            "assertions": [],
 			        }
@@ -104,7 +104,7 @@ for commit_hash in "${commits[@]}"; do
 			    if current_step is None:
 			        print(
 			            f"DSL parse error on line {line_number}: "
-			            "assertion text must follow [success] or [failure]."
+			            "assertion text must follow [success], [failure], ✓, or ✗."
 			        )
 			        sys.exit(1)
 
