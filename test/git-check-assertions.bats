@@ -413,7 +413,6 @@ commit_with_assertion() {
 
   assert_failure
   assert_output --partial "Expected output to contain: goodbye"
-  assert_output --partial "Actual output: hello"
 }
 
 @test "an output line should also check stderr output" {
@@ -442,7 +441,6 @@ commit_with_assertion() {
 
   assert_failure
   assert_output --partial "Expected output to contain: xyz"
-  assert_output --partial "Actual output: hello"
 }
 
 @test "executed commands should print command output" {
