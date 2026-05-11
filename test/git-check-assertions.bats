@@ -424,13 +424,23 @@ commit_with_assertion() {
   assert_success
 }
 
-@test "multiple output lines should all be checked against the same command output" {
+@test "multiple output lines should be checked in order against the same command output" {
   git checkout -b feature
-  commit_with_assertion $'[success] printf "hello\\n"\nhell\nello'
+  commit_with_assertion $'[success] printf "hello\\nworld\\n"\nhello\nworld'
 
   run git-check-assertions
 
   assert_success
+}
+
+@test "an output line should fail if a later substring only appears before an earlier match" {
+  git checkout -b feature
+  commit_with_assertion $'[success] printf "hello\\nworld\\n"\nworld\nhello'
+
+  run git-check-assertions
+
+  assert_failure
+  assert_output --partial "Expected output after previous matches to contain: hello"
 }
 
 @test "an output line should fail with the missing substring" {

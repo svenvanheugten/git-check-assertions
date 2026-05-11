@@ -69,7 +69,7 @@ Each block is parsed line-by-line:
 
 * A line starting with `[success] ` or `✓ ` runs the rest of the line as a shell command and asserts that it exits with status `0`.
 * A line starting with `[failure] ` or `✗ ` runs the rest of the line as a shell command and asserts that it exits with a non-zero status.
-* Any following non-empty line belongs to the most recent command and asserts that the combined stdout/stderr from that command contains that string.
+* Any following non-empty line belongs to the most recent command and asserts that the combined stdout/stderr from that command contains that string, in order. The second assertion line must match after the first, and so on.
 
 Blank lines are ignored. A new `[success]`, `[failure]`, `✓`, or `✗` line starts a new command block.
 
