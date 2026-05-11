@@ -13,8 +13,33 @@
         "type": "github"
       },
       "original": {
-        "id": "flake-utils",
-        "type": "indirect"
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
+    "git-temp-commit": {
+      "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1778479693,
+        "narHash": "sha256-KhQBu76U88GA0TahM2cOv2jzPoF8+Gq+BQgY1GwUeUk=",
+        "ref": "main",
+        "rev": "6f519a298424e3eea388a830c666f9e1cce848e5",
+        "revCount": 1,
+        "type": "git",
+        "url": "https://codeberg.org/svenvanheugten/git-temp-commit.git"
+      },
+      "original": {
+        "ref": "main",
+        "type": "git",
+        "url": "https://codeberg.org/svenvanheugten/git-temp-commit.git"
       }
     },
     "nixpkgs": {
@@ -36,6 +61,7 @@
     "root": {
       "inputs": {
         "flake-utils": "flake-utils",
+        "git-temp-commit": "git-temp-commit",
         "nixpkgs": "nixpkgs"
       }
     },

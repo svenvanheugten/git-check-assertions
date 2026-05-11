@@ -24,7 +24,6 @@
 
 set -euo pipefail
 
-# main flow
 if [ ! -z "$(git status --porcelain)" ]; then
   echo "Uncommitted changes. Refusing to run." >&2
   exit 1
@@ -38,9 +37,6 @@ else
   echo "No main or master branch found." >&2
   exit 1
 fi
-restore() {
-  git restore -q --staged --worktree .
-}
 base="$(git merge-base "$base_branch" HEAD)"
 mapfile -t commits < <(git rev-list --reverse "${base}..HEAD")
 
@@ -56,6 +52,16 @@ if [ -f .git-check-assertions-cache ]; then
     fi
   done <.git-check-assertions-cache
 fi
+
+function restore() {
+  git restore -q --staged --worktree .
+}
+function restore_original_state() {
+  restore
+  echo "Returning to $orig_ref"
+  git checkout -q "$orig_ref"
+}
+trap restore_original_state EXIT
 
 for commit_hash in "${commits[@]}"; do
   if [ -n "${cached_commits[$commit_hash]+x}" ]; then
@@ -140,9 +146,6 @@ for commit_hash in "${commits[@]}"; do
     }
     if ! check_assertions; then
       echo "git-check-assertions block failed in $commit_hash" >&2
-      restore
-      echo "Returning to $orig_ref"
-      git checkout -q "$orig_ref"
       exit 1
     fi
     restore
@@ -154,5 +157,3 @@ done
 
 echo
 echo "Success!"
-echo "Returning to $orig_ref"
-git checkout -q "$orig_ref"
