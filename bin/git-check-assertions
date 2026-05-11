@@ -138,10 +138,19 @@ for commit_hash in "${commits[@]}"; do
 			        print("Expected command to fail, but it succeeded.")
 			        sys.exit(1)
 
+			    search_start = 0
 			    for expected in step["assertions"]:
-			        if expected not in output:
-			            print(f"Expected output to contain: {expected}")
+			        match_index = output.find(expected, search_start)
+			        if match_index == -1:
+			            if search_start == 0:
+			                print(f"Expected output to contain: {expected}")
+			            else:
+			                print(
+			                    "Expected output after previous matches to contain: "
+			                    f"{expected}"
+			                )
 			            sys.exit(1)
+			        search_start = match_index + len(expected)
 			EOF
     }
     if ! check_assertions; then
