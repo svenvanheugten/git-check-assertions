@@ -24,7 +24,6 @@
 
 set -euo pipefail
 
-# main flow
 if [ ! -z "$(git status --porcelain)" ]; then
   echo "Uncommitted changes. Refusing to run." >&2
   exit 1
