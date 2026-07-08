@@ -73,6 +73,8 @@ Each block is parsed line-by-line:
 
 Blank lines are ignored. A new `[success]`, `[failure]`, `✓`, or `✗` line starts a new command block.
 
+Note that [Vim](https://en.wikipedia.org/wiki/Vim_(text_editor))'s [digraphs](https://vimhelp.org/digraph.txt.html#Digraphs) feature allows you to write `✓` and `✗` with `Ctrl+K OK` and `Ctrl+K XX` respectively.
+
 ## Multiple blocks in one commit message
 
 You can include multiple `git-check-assertions` blocks in a single commit message. When you do, each individual block will run with a 'fresh' version of the commit, in which all changes that you made in the previous block have been undone.
