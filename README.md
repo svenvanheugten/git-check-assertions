@@ -9,8 +9,6 @@ This is a simple verifier for such assertions.
 
 You write assertions in your commit messages, and `git-check-assertions` will then check out every commit (from the point that your branch diverged from `main`), and verify that the assertions in the commit message hold for the version of the code that is in the commit.
 
-For a real-world example, check out the commits in [this pull request](https://codeberg.org/svenvanheugten/git-check-assertions/pulls/8), where `git-check-assertions` is used on itself.
-
 ⚠️ Only run this on repositories and branches that you trust, since the commands in the commit messages can do whatever they want.
 
 ## Installation
@@ -28,7 +26,7 @@ If you use Nix with flakes, you can simply add it to your program's devshell ins
      nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
      flake-utils.url = "github:numtide/flake-utils";
 +    git-check-assertions = {
-+      url = "git+https://codeberg.org/svenvanheugten/git-check-assertions.git?ref=main";
++      url = "git+https://github.com/svenvanheugten/git-check-assertions.git?ref=main";
 +      inputs.nixpkgs.follows = "nixpkgs";
 +      inputs.flake-utils.follows = "flake-utils";
 +    };
