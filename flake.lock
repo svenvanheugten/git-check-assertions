@@ -18,37 +18,13 @@
         "type": "github"
       }
     },
-    "git-temp-commit": {
-      "inputs": {
-        "flake-utils": [
-          "flake-utils"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1778479693,
-        "narHash": "sha256-KhQBu76U88GA0TahM2cOv2jzPoF8+Gq+BQgY1GwUeUk=",
-        "ref": "main",
-        "rev": "6f519a298424e3eea388a830c666f9e1cce848e5",
-        "revCount": 1,
-        "type": "git",
-        "url": "https://codeberg.org/svenvanheugten/git-temp-commit.git"
-      },
-      "original": {
-        "ref": "main",
-        "type": "git",
-        "url": "https://codeberg.org/svenvanheugten/git-temp-commit.git"
-      }
-    },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1771207753,
-        "narHash": "sha256-b9uG8yN50DRQ6A7JdZBfzq718ryYrlmGgqkRm9OOwCE=",
+        "lastModified": 1784555310,
+        "narHash": "sha256-/FCliTPgiuV1owejZFNx3Ch9irdvkOfOFl+HHZ+DrtM=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "d1c15b7d5806069da59e819999d70e1cec0760bf",
+        "rev": "421eebfd0ec7bccd4abe826ce62d7e6e83129493",
         "type": "github"
       },
       "original": {
@@ -61,7 +37,6 @@
     "root": {
       "inputs": {
         "flake-utils": "flake-utils",
-        "git-temp-commit": "git-temp-commit",
         "nixpkgs": "nixpkgs"
       }
     },
